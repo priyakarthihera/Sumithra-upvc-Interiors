@@ -15,16 +15,16 @@ export function Hero({ studioCard, onExploreServices, onBookVisit }: HeroProps) 
       value: '100% Virgin UPVC',
     },
     {
-      label: 'Structural Warranty',
-      value: '15-Year Guarantee',
+      label: 'Official Protection',
+      value: 'Warranty Card Provided',
     },
     {
-      label: 'Factory-to-Fit Delivery',
-      value: '14–18 Days',
+      label: 'Daily Upkeep',
+      value: 'Maintenance Free',
     },
     {
-      label: 'Core Specializations',
-      value: '10 Interior Services',
+      label: 'Service Coverage',
+      value: 'Chennai to Pondicherry',
     },
   ];
 
@@ -53,7 +53,7 @@ export function Hero({ studioCard, onExploreServices, onBookVisit }: HeroProps) 
               <p className="text-[15px] md:text-base text-[#52555A] leading-relaxed max-w-[52ch] mb-8">
                 From customized modular kitchen cabinets and flush loft coverings to sliding wardrobes,
                 fluted TV units, ventilated shoe racks, and serene pooja boxes—engineered in rigid
-                high-density UPVC that never swells, warps, or invites termites.
+                high-density UPVC that is maintenance free and backed by an official warranty card.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -80,17 +80,27 @@ export function Hero({ studioCard, onExploreServices, onBookVisit }: HeroProps) 
             <div className="mt-10 pt-6 border-t border-[#E2E2DC] flex flex-wrap items-center justify-between gap-4 text-xs text-[#52555A]">
               <div className="min-w-0">
                 <span className="font-semibold text-[#141517] block">
-                  {studioCard.businessName}
+                  {studioCard.businessName} · {studioCard.proprietor}
                 </span>
-                <span className="block truncate max-w-[34ch]">{studioCard.address}</span>
+                <span className="block truncate max-w-[36ch]">{studioCard.address}</span>
               </div>
-              <a
-                href={`tel:${studioCard.contactNumber.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#1E3F35] hover:underline whitespace-nowrap shrink-0 tabular-nums"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>{studioCard.contactNumber}</span>
-              </a>
+              <div className="flex flex-col items-end shrink-0">
+                <a
+                  href={`tel:${studioCard.contactNumber.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#1E3F35] hover:underline whitespace-nowrap tabular-nums"
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>{studioCard.contactNumber}</span>
+                </a>
+                {studioCard.secondaryPhone && (
+                  <a
+                    href={`tel:${studioCard.secondaryPhone.replace(/\s+/g, '')}`}
+                    className="font-mono text-xs text-[#52555A] hover:text-[#141517] tabular-nums"
+                  >
+                    {studioCard.secondaryPhone}
+                  </a>
+                )}
+              </div>
             </div>
           </div>
 
@@ -114,7 +124,7 @@ export function Hero({ studioCard, onExploreServices, onBookVisit }: HeroProps) 
                     </p>
                   </div>
                   <span className="font-mono text-xs text-white/90 tabular-nums whitespace-nowrap">
-                    24mm Virgin UPVC · SS 304 Hardware
+                    24mm Virgin UPVC · Warranty Card Provided
                   </span>
                 </div>
               </div>

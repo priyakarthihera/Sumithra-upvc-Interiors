@@ -1,6 +1,23 @@
 import { useState } from 'react';
-import { Check, Copy, Download, Edit3, MapPin, Phone, RotateCcw } from 'lucide-react';
-import { DEFAULT_STUDIO_CARD, StudioCardInfo } from '../data/studioData';
+import {
+  Check,
+  Compass,
+  Copy,
+  Download,
+  Edit3,
+  Image as ImageIcon,
+  MapPin,
+  Phone,
+  RotateCcw,
+  ShieldCheck,
+  User,
+} from 'lucide-react';
+import {
+  BRAND_ASSETS,
+  DEFAULT_STUDIO_CARD,
+  StudioCardInfo,
+} from '../data/studioData';
+import { ResilientImage } from './ResilientImage';
 
 interface StudioVisitingCardProps {
   studioCard: StudioCardInfo;
@@ -15,10 +32,20 @@ export function StudioVisitingCard({
 }: StudioVisitingCardProps) {
   const [copied, setCopied] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [showOriginalCard, setShowOriginalCard] = useState(false);
   const [draft, setDraft] = useState<StudioCardInfo>(studioCard);
 
   const handleCopyDetails = async () => {
-    const text = `${studioCard.businessName}\n${studioCard.tagline}\nAddress: ${studioCard.address}\nContact: ${studioCard.contactNumber}\nEmail: ${studioCard.email}`;
+    const text = [
+      studioCard.businessName,
+      studioCard.proprietor,
+      studioCard.tagline,
+      `Mobile: ${studioCard.contactNumber}${studioCard.secondaryPhone ? `, ${studioCard.secondaryPhone}` : ''}`,
+      `Address: ${studioCard.address}`,
+      `Service Areas: ${studioCard.serviceAreas}`,
+      studioCard.warrantyNote,
+    ].join('\n');
+
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -29,19 +56,25 @@ export function StudioVisitingCard({
   };
 
   const handleDownloadVCard = () => {
-    const vcard = [
+    const vcardLines = [
       'BEGIN:VCARD',
       'VERSION:3.0',
       `FN:${studioCard.businessName}`,
       `ORG:${studioCard.businessName}`,
-      `TITLE:${studioCard.tagline}`,
-      `TEL;TYPE=WORK,VOICE:${studioCard.contactNumber}`,
-      `EMAIL:${studioCard.email}`,
-      `ADR;TYPE=WORK:;;${studioCard.address};;;;`,
-      'END:VCARD',
-    ].join('\n');
+      `NOTE:${studioCard.proprietor} | ${studioCard.warrantyNote} | Areas: ${studioCard.serviceAreas}`,
+      `TEL;TYPE=WORK,CELL:${studioCard.contactNumber}`,
+    ];
 
-    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    if (studioCard.secondaryPhone) {
+      vcardLines.push(`TEL;TYPE=WORK,VOICE:${studioCard.secondaryPhone}`);
+    }
+
+    vcardLines.push(`ADR;TYPE=WORK:;;${studioCard.address};;;;`);
+    vcardLines.push('END:VCARD');
+
+    const blob = new Blob([vcardLines.join('\n')], {
+      type: 'text/vcard;charset=utf-8',
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -59,14 +92,21 @@ export function StudioVisitingCard({
 
   const handleSaveDraft = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!draft.businessName.trim() || !draft.address.trim() || !draft.contactNumber.trim()) {
+    if (
+      !draft.businessName.trim() ||
+      !draft.address.trim() ||
+      !draft.contactNumber.trim()
+    ) {
       return;
     }
     onUpdateCard({
       ...draft,
       businessName: draft.businessName.trim(),
+      proprietor: draft.proprietor.trim(),
       address: draft.address.trim(),
       contactNumber: draft.contactNumber.trim(),
+      secondaryPhone: draft.secondaryPhone.trim(),
+      serviceAreas: draft.serviceAreas.trim(),
     });
     setIsEditing(false);
   };
@@ -74,7 +114,8 @@ export function StudioVisitingCard({
   const isDefault =
     studioCard.businessName === DEFAULT_STUDIO_CARD.businessName &&
     studioCard.address === DEFAULT_STUDIO_CARD.address &&
-    studioCard.contactNumber === DEFAULT_STUDIO_CARD.contactNumber;
+    studioCard.contactNumber === DEFAULT_STUDIO_CARD.contactNumber &&
+    studioCard.secondaryPhone === DEFAULT_STUDIO_CARD.secondaryPhone;
 
   return (
     <section id="studio-card" className="py-16 lg:py-24 border-b border-[#E2E2DC] bg-[#F7F7F5]">
@@ -83,18 +124,17 @@ export function StudioVisitingCard({
           {/* Left Explanation & Actions */}
           <div className="lg:col-span-5 space-y-5">
             <p className="text-xs font-medium text-[#1E3F35]">
-              Studio Contact &amp; Visiting Card
+              Official Studio Contact &amp; Visiting Card
             </p>
             <h2
               className="font-display font-semibold text-[#141517] tracking-tight text-balance"
               style={{ fontSize: 'clamp(1.85rem, 3vw, 2.65rem)' }}
             >
-              Visit our showroom or call directly for site measurements.
+              Direct contact across Chengalpattu, Chennai &amp; Pondicherry.
             </h2>
             <p className="text-[15px] text-[#52555A] leading-relaxed">
-              Every project begins with an on-site laser measurement and physical UPVC sample
-              walkthrough—comparing 24mm profiles, soft-close hinges, and woodgrain finishes in
-              your home’s natural light.
+              Every project begins with an on-site measurement visit and physical UPVC profile
+              walkthrough—backed by an official warranty card and maintenance-free finish.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -118,6 +158,15 @@ export function StudioVisitingCard({
 
               <button
                 type="button"
+                onClick={() => setShowOriginalCard((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium text-[#52555A] hover:text-[#141517] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <ImageIcon className="w-3.5 h-3.5" />
+                <span>{showOriginalCard ? 'Hide Card Scan' : 'View Card Scan'}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={handleOpenEdit}
                 className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium text-[#52555A] hover:text-[#141517] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
@@ -127,72 +176,125 @@ export function StudioVisitingCard({
             </div>
           </div>
 
-          {/* Right: Tactile Architectural Visiting Card */}
-          <div className="lg:col-span-7">
+          {/* Right: Tactile Architectural Visiting Card with Official Logo & Card Info */}
+          <div className="lg:col-span-7 space-y-4">
             <div className="bg-[#141517] text-[#F7F7F5] rounded-xl border border-[#2C2E33] p-7 sm:p-10 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-7 border-b border-white/15">
-                <div>
-                  <p className="text-xs font-medium text-[#C9A472] mb-2">
-                    UPVC Interiors · Modular Kitchens · Home Solutions
-                  </p>
-                  <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                    {studioCard.businessName}
-                  </h3>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-7 border-b border-white/15">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-lg bg-white p-1.5 flex items-center justify-center shrink-0">
+                    <ResilientImage
+                      src={BRAND_ASSETS.logo}
+                      alt={BRAND_ASSETS.logoAlt}
+                      fallbackTitle="Sumithra UPVC Interiors"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-[#C9A472] mb-1">
+                      UPVC Interiors · Modular Kitchens · Home Solutions
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                      {studioCard.businessName}
+                    </h3>
+                  </div>
                 </div>
-                <span className="font-mono text-xs text-white/70 whitespace-nowrap pt-1">
-                  {studioCard.hours}
-                </span>
+
+                <div className="text-left sm:text-right shrink-0">
+                  <div className="inline-flex items-center gap-1.5 text-xs text-white/85">
+                    <User className="w-3.5 h-3.5 text-[#C9A472]" />
+                    <span>{studioCard.proprietor}</span>
+                  </div>
+                  <p className="font-mono text-xs text-white/60 mt-1">
+                    {studioCard.hours}
+                  </p>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-7">
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs text-[#C9A472]">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span className="font-medium">Showroom &amp; Studio Address</span>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs text-[#C9A472]">
+                      <MapPin className="w-3.5 h-3.5 shrink-0" />
+                      <span className="font-medium">Office &amp; Workshop Address</span>
+                    </div>
+                    <p className="text-sm text-white/90 leading-relaxed">
+                      {studioCard.address}
+                    </p>
                   </div>
-                  <p className="text-sm text-white/90 leading-relaxed">
-                    {studioCard.address}
-                  </p>
+
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs text-[#C9A472]">
+                      <Compass className="w-3.5 h-3.5 shrink-0" />
+                      <span className="font-medium">Service Locations</span>
+                    </div>
+                    <p className="text-xs text-white/80 leading-relaxed">
+                      {studioCard.serviceAreas}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-3">
-                  <div className="space-y-1">
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-xs text-[#C9A472]">
                       <Phone className="w-3.5 h-3.5 shrink-0" />
-                      <span className="font-medium">Direct Contact Number</span>
+                      <span className="font-medium">Mobile Contact Numbers</span>
                     </div>
-                    <a
-                      href={`tel:${studioCard.contactNumber.replace(/\s+/g, '')}`}
-                      className="block font-mono text-lg font-semibold text-white hover:text-[#C9A472] transition-colors tabular-nums"
-                    >
-                      {studioCard.contactNumber}
-                    </a>
-                    {studioCard.secondaryPhone && (
-                      <p className="font-mono text-xs text-white/70 tabular-nums">
-                        Alt: {studioCard.secondaryPhone}
-                      </p>
-                    )}
+                    <div className="space-y-1">
+                      <a
+                        href={`tel:${studioCard.contactNumber.replace(/\s+/g, '')}`}
+                        className="block font-mono text-lg font-semibold text-white hover:text-[#C9A472] transition-colors tabular-nums"
+                      >
+                        {studioCard.contactNumber}
+                      </a>
+                      {studioCard.secondaryPhone && (
+                        <a
+                          href={`tel:${studioCard.secondaryPhone.replace(/\s+/g, '')}`}
+                          className="block font-mono text-lg font-semibold text-white/90 hover:text-[#C9A472] transition-colors tabular-nums"
+                        >
+                          {studioCard.secondaryPhone}
+                        </a>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="pt-1">
-                    <p className="text-xs text-white/60">Email</p>
-                    <p className="text-sm text-white/90">{studioCard.email}</p>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 text-xs text-[#C9A472]">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                      <span className="font-medium">Quality Assurance</span>
+                    </div>
+                    <p className="text-xs text-white/85">{studioCard.warrantyNote}</p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/65">
-                <span>
-                  Kitchens · Wardrobes · Lofts · TV Units · Cupboards · Shoe Racks · Pooja Boxes
-                </span>
+              <div className="mt-7 pt-5 border-t border-white/10 text-xs text-white/65">
+                UPVC Kitchen Cabinets · Modular Kitchens · Wardrobes · Loft Covering · TV Units ·
+                Cupboards · Shoe Racks · Pooja Boxes
               </div>
             </div>
+
+            {/* Optional Expandable Original Visiting Card Scan */}
+            {showOriginalCard && (
+              <div className="bg-white rounded-lg border border-[#E2E2DC] p-4 space-y-2">
+                <p className="text-xs font-medium text-[#52555A]">
+                  Official Visiting Card Reference · {studioCard.businessName}
+                </p>
+                <div className="overflow-hidden rounded-md border border-[#E2E2DC]">
+                  <ResilientImage
+                    src={BRAND_ASSETS.visitingCard}
+                    alt={BRAND_ASSETS.visitingCardAlt}
+                    fallbackTitle="Sumithra UPVC Interiors Visiting Card"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Inline Business Card Editor */}
             {isEditing && (
               <form
                 onSubmit={handleSaveDraft}
-                className="mt-4 bg-white rounded-lg border border-[#D8D8D0] p-6 space-y-4"
+                className="bg-white rounded-lg border border-[#D8D8D0] p-6 space-y-4"
               >
                 <div className="flex items-center justify-between gap-4">
                   <h4 className="text-sm font-semibold text-[#141517]">
@@ -226,23 +328,65 @@ export function StudioVisitingCard({
                       type="text"
                       required
                       value={draft.businessName}
-                      onChange={(e) => setDraft({ ...draft, businessName: e.target.value })}
+                      onChange={(e) =>
+                        setDraft({ ...draft, businessName: e.target.value })
+                      }
                       className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
                     />
                   </div>
                   <div>
                     <label
+                      htmlFor="card-proprietor"
+                      className="block text-xs font-medium text-[#52555A] mb-1"
+                    >
+                      Proprietor Name
+                    </label>
+                    <input
+                      id="card-proprietor"
+                      type="text"
+                      required
+                      value={draft.proprietor}
+                      onChange={(e) =>
+                        setDraft({ ...draft, proprietor: e.target.value })
+                      }
+                      className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
                       htmlFor="card-phone"
                       className="block text-xs font-medium text-[#52555A] mb-1"
                     >
-                      Contact Number
+                      Primary Mobile Number
                     </label>
                     <input
                       id="card-phone"
                       type="tel"
                       required
                       value={draft.contactNumber}
-                      onChange={(e) => setDraft({ ...draft, contactNumber: e.target.value })}
+                      onChange={(e) =>
+                        setDraft({ ...draft, contactNumber: e.target.value })
+                      }
+                      className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="card-phone-alt"
+                      className="block text-xs font-medium text-[#52555A] mb-1"
+                    >
+                      Secondary Mobile Number
+                    </label>
+                    <input
+                      id="card-phone-alt"
+                      type="tel"
+                      value={draft.secondaryPhone}
+                      onChange={(e) =>
+                        setDraft({ ...draft, secondaryPhone: e.target.value })
+                      }
                       className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
                     />
                   </div>
@@ -260,7 +404,27 @@ export function StudioVisitingCard({
                     type="text"
                     required
                     value={draft.address}
-                    onChange={(e) => setDraft({ ...draft, address: e.target.value })}
+                    onChange={(e) =>
+                      setDraft({ ...draft, address: e.target.value })
+                    }
+                    className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="card-areas"
+                    className="block text-xs font-medium text-[#52555A] mb-1"
+                  >
+                    Service Locations
+                  </label>
+                  <input
+                    id="card-areas"
+                    type="text"
+                    value={draft.serviceAreas}
+                    onChange={(e) =>
+                      setDraft({ ...draft, serviceAreas: e.target.value })
+                    }
                     className="w-full px-3 py-2 text-sm bg-[#F7F7F5] border border-[#D8D8D0] rounded-md text-[#141517] focus:outline-none focus:border-[#1E3F35]"
                   />
                 </div>

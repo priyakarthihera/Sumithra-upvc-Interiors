@@ -18,11 +18,13 @@ export interface InteriorService {
 
 export interface StudioCardInfo {
   businessName: string;
+  proprietor: string;
   tagline: string;
   address: string;
   contactNumber: string;
   secondaryPhone: string;
-  email: string;
+  serviceAreas: string;
+  warrantyNote: string;
   hours: string;
 }
 
@@ -61,20 +63,126 @@ export interface CompletedProject {
   imageAlt: string;
 }
 
+export interface GalleryPhoto {
+  id: string;
+  title: string;
+  category: Exclude<ServiceCategory, 'all'>;
+  categoryLabel: string;
+  location: string;
+  dimensions: string;
+  finish: string;
+  description: string;
+  src: string;
+  alt: string;
+  featured?: boolean;
+}
+
+export const BRAND_ASSETS = {
+  logo: '/assets/aistudio/Glossy_Sumithra_UPVC_Interiors_Logo-removebg-preview_0682259b.png',
+  logoAlt: 'Sumithra UPVC Interiors official logo',
+  visitingCard: '/assets/aistudio/WhatsApp_Image_2026-11-16_at_5.48.52_PM_c69eda96.jpeg',
+  visitingCardAlt: 'Sumithra UPVC Interiors official business card with services and contact details',
+};
+
 export const DEFAULT_STUDIO_CARD: StudioCardInfo = {
-  businessName: 'Aram UPVC Interiors',
+  businessName: 'Sumithra UPVC Interiors',
+  proprietor: 'D. Elumalai (Proprietor)',
   tagline: 'UPVC Interiors, Modular Kitchen Design & Home Interior Solutions',
-  address: 'No. 42, 100 Feet Bypass Road, Velachery, Chennai – 600042',
-  contactNumber: '+91 98400 42190',
-  secondaryPhone: '+91 94442 81530',
-  email: 'hello@aramupvcinteriors.in',
-  hours: 'Mon – Sat · 9:30 AM to 7:30 PM',
+  address: 'No. 382, 1st Pilliyar Kovil Street, Mambakkam, Chengalpattu – 600127',
+  contactNumber: '8098410908',
+  secondaryPhone: '7540022864',
+  serviceAreas:
+    'Tambaram · Medavakkam · Mambakkam · Kelambakkam · Chennai · Tindivanam · Pondicherry (+60 km radius)',
+  warrantyNote: 'Warranty Card Provided · Maintenance Free',
+  hours: 'Mon – Sun · 9:00 AM to 8:00 PM',
 };
 
 export const HERO_IMAGE = {
   src: '/src/assets/images/hero_upvc_modular_kitchen_1796042757217.jpg',
   alt: 'Bespoke UPVC modular kitchen in matte sage-taupe and walnut woodgrain with quartz countertops',
 };
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'gal-modular-kitchen',
+    title: 'Modular UPVC Kitchen & Overhead Loft Suite',
+    category: 'kitchens',
+    categoryLabel: 'Kitchens',
+    location: 'Medavakkam, Chennai',
+    dimensions: '11 ft × 10 ft · 165 sq. ft.',
+    finish: 'Matte Sage & Walnut Woodgrain UPVC',
+    description:
+      'Complete moisture-proof UPVC base and wall cabinetry with flush ceiling loft covering, under-cabinet warm task lighting, and soft-close SS 304 hardware.',
+    src: '/src/assets/images/hero_upvc_modular_kitchen_1796042757217.jpg',
+    alt: 'Completed UPVC modular kitchen in Medavakkam with sage and walnut cabinets',
+    featured: true,
+  },
+  {
+    id: 'gal-wardrobe-loft',
+    title: 'Floor-to-Ceiling Sliding Wardrobe & Loft Covering',
+    category: 'storage',
+    categoryLabel: 'Wardrobes & Lofts',
+    location: 'Tambaram, Chennai',
+    dimensions: '9.5 ft × 9 ft · 85 sq. ft.',
+    finish: 'Champagne Matte & Fluted Ash UPVC',
+    description:
+      'Full-height sliding bedroom wardrobe paired with dust-sealed overhead UPVC loft shutters and recessed matte-black profile handles.',
+    src: '/src/assets/images/service_upvc_wardrobe_1796042757470.jpg',
+    alt: 'Completed UPVC sliding wardrobe and loft covering in Tambaram',
+  },
+  {
+    id: 'gal-tv-unit',
+    title: 'Floating UPVC TV Unit with Fluted Panelling',
+    category: 'living',
+    categoryLabel: 'Living & Pooja',
+    location: 'Kelambakkam, OMR',
+    dimensions: '10 ft × 8.5 ft · 72 sq. ft.',
+    finish: 'Vertical Fluted Oak & Matte Sand UPVC',
+    description:
+      'Minimalist living room entertainment console with concealed cable conduits, ventilated media drawers, and warm perimeter cove illumination.',
+    src: '/src/assets/images/service_tv_unit_living_1796042759156.jpg',
+    alt: 'Completed floating UPVC TV unit with fluted panelling in Kelambakkam',
+  },
+  {
+    id: 'gal-pooja-box',
+    title: 'Jaali-Door UPVC Pooja Box & Mandap Cabinet',
+    category: 'living',
+    categoryLabel: 'Living & Pooja',
+    location: 'Mambakkam, Chengalpattu',
+    dimensions: '4.5 ft × 7 ft · 32 sq. ft.',
+    finish: 'Flame-Retardant Ivory & Teak Woodgrain UPVC',
+    description:
+      'Custom CNC-cut geometric jaali doors over an oil-lamp-safe interior recess, lower storage drawers, and antique brass hardware accents.',
+    src: '/src/assets/images/service_pooja_mandap_1796042759426.jpg',
+    alt: 'Completed UPVC pooja box mandap with jaali doors in Mambakkam',
+  },
+  {
+    id: 'gal-u-shape-kitchen',
+    title: 'Customized U-Shape Kitchen & Tall Pantry Unit',
+    category: 'kitchens',
+    categoryLabel: 'Kitchens',
+    location: 'Chengalpattu Residence',
+    dimensions: '12 ft × 10 ft · 190 sq. ft.',
+    finish: 'Glossy Slate & Alabaster Ivory UPVC',
+    description:
+      'Ergonomic three-wall UPVC kitchen featuring corner tandem drawers, integrated tall oven tower, and maintenance-free sink base cabinets.',
+    src: '/src/assets/images/service_customized_kitchen_1796042759585.jpg',
+    alt: 'Completed U-shape customized UPVC kitchen in Chengalpattu',
+  },
+  {
+    id: 'gal-cupboard-shoerack',
+    title: 'Ventilated Shoe Rack Bench & Utility Cupboards',
+    category: 'storage',
+    categoryLabel: 'Wardrobes & Lofts',
+    location: 'Pondicherry Villa',
+    dimensions: '11 ft corridor · 78 sq. ft.',
+    finish: 'Matte Greige & Natural Oak UPVC',
+    description:
+      'Salt-air-proof foyer shoe rack seating unit paired with full-height utility storage cupboards engineered for zero swelling.',
+    src: '/src/assets/images/service_cupboard_shoerack_1796042759657.jpg',
+    alt: 'Completed UPVC shoe rack bench and full-height storage cupboards in Pondicherry',
+  },
+];
 
 export const SERVICES: InteriorService[] = [
   {
@@ -94,7 +202,7 @@ export const SERVICES: InteriorService[] = [
     highlights: [
       '100% waterproof around wet sink zones',
       'Zero termite, borer, or fungal decay',
-      'Seamless wipe-clean matte & woodgrain shutters',
+      'Maintenance-free wipe-clean matte & woodgrain shutters',
     ],
   },
   {
@@ -114,7 +222,7 @@ export const SERVICES: InteriorService[] = [
     highlights: [
       'Precision CNC-cut modular carcass alignment',
       'Integrated grease-resistant chimney & hob bays',
-      'Replaceable shutter panels for effortless upgrades',
+      'Warranty card provided with effortless panel servicing',
     ],
   },
   {
@@ -124,7 +232,7 @@ export const SERVICES: InteriorService[] = [
     category: 'storage',
     categoryLabel: 'Wardrobes & Lofts',
     summary:
-      'Floor-to-ceiling hinged and sliding UPVC wardrobes engineered with hanging rails, velvet-lined accessory drawers, and mirror shutters.',
+      'Floor-to-ceiling hinged and sliding UPVC wardrobes engineered with hanging rails, accessory drawers, and mirror shutters.',
     image: '/src/assets/images/service_upvc_wardrobe_1796042757470.jpg',
     imageAlt: 'Floor-to-ceiling UPVC sliding wardrobe in champagne and fluted wood finish',
     profileSpec: '20mm–24mm Reinforced UPVC',
@@ -132,7 +240,7 @@ export const SERVICES: InteriorService[] = [
     turnaround: '12–15 Days',
     startingRateSqFt: 460,
     highlights: [
-      'Odour-free and damp-resistant for monsoon climates',
+      'Odour-free and damp-resistant for coastal climates',
       'Fluted, frosted glass, and matte shutter combinations',
       'Internal locker safe and pull-out saree trays',
     ],
@@ -162,9 +270,9 @@ export const SERVICES: InteriorService[] = [
     number: '05',
     title: 'TV Unit Design',
     category: 'living',
-    categoryLabel: 'Living & Sacred',
+    categoryLabel: 'Living & Pooja',
     summary:
-      'Architectural floating UPVC entertainment consoles with vertical fluted wall panels, concealed cable conduits, and ambient cove backlighting.',
+      'Architectural floating UPVC entertainment consoles with vertical fluted wall panels, concealed cable conduits, and ambient backlighting.',
     image: '/src/assets/images/service_tv_unit_living_1796042759156.jpg',
     imageAlt: 'Floating UPVC TV unit with vertical fluted wall paneling and ambient lighting',
     profileSpec: '20mm Rigid Acoustic-Backed UPVC',
@@ -202,7 +310,7 @@ export const SERVICES: InteriorService[] = [
     number: '07',
     title: 'Shoe Racks',
     category: 'living',
-    categoryLabel: 'Living & Sacred',
+    categoryLabel: 'Living & Pooja',
     summary:
       'Ventilated foyer UPVC shoe cabinets with slatted airflow panels, cushioned seating tops, and umbrella or key drawers.',
     image: '/src/assets/images/service_cupboard_shoerack_1796042759657.jpg',
@@ -222,7 +330,7 @@ export const SERVICES: InteriorService[] = [
     number: '08',
     title: 'Pooja Boxes',
     category: 'living',
-    categoryLabel: 'Living & Sacred',
+    categoryLabel: 'Living & Pooja',
     summary:
       'Serene wall-mounted and floor-standing UPVC pooja mandaps featuring precision jaali doors, brass bells, and oil-lamp-safe shelving.',
     image: '/src/assets/images/service_pooja_mandap_1796042759426.jpg',
@@ -254,7 +362,7 @@ export const SERVICES: InteriorService[] = [
     highlights: [
       'Ergonomic work-triangle tailored to right- or left-handed flow',
       'Dedicated appliance garage for mixer, OTG, and water purifier',
-      '3D elevation & dimension blueprint prior to fabrication',
+      'Full dimension blueprint prior to fabrication',
     ],
   },
   {
@@ -274,7 +382,7 @@ export const SERVICES: InteriorService[] = [
     highlights: [
       'Single-point accountability from site laser scan to handover',
       'Integrated under-cabinet warm 3000K task lighting',
-      '15-year structural guarantee against water & termites',
+      'Official Warranty Card provided with zero maintenance',
     ],
   },
 ];
@@ -375,9 +483,9 @@ export const MATERIAL_FINISHES: MaterialFinish[] = [
 
 export const COMPLETED_PROJECTS: CompletedProject[] = [
   {
-    id: 'velachery-villa',
-    title: 'Velachery 3BHK Full UPVC Interior',
-    location: 'Velachery, Chennai',
+    id: 'mambakkam-villa',
+    title: 'Mambakkam 3BHK Full UPVC Interior',
+    location: 'Mambakkam, Chengalpattu',
     scope: 'Modular Kitchen · 3 Wardrobes · Loft Covering · Pooja Unit',
     metricOneLabel: 'Installation Time',
     metricOneValue: '16 Days',
@@ -386,31 +494,31 @@ export const COMPLETED_PROJECTS: CompletedProject[] = [
     outcome:
       'Replaced termite-damaged plywood cabinetry with 24mm waterproof UPVC modular units and flush overhead loft coverings.',
     image: '/src/assets/images/hero_upvc_modular_kitchen_1796042757217.jpg',
-    imageAlt: 'Completed UPVC modular kitchen installation in Velachery residence',
+    imageAlt: 'Completed UPVC modular kitchen installation in Mambakkam residence',
   },
   {
-    id: 'adyar-residence',
-    title: 'Adyar Coastal Home Living & Wardrobe Suite',
-    location: 'Adyar, Chennai',
+    id: 'medavakkam-residence',
+    title: 'Medavakkam Living & Wardrobe Suite',
+    location: 'Medavakkam, Chennai',
     scope: 'Sliding Wardrobes · Fluted TV Unit · Ventilated Shoe Rack',
     metricOneLabel: 'Humidity Resistance',
     metricOneValue: '100% Zero-Swell',
     metricTwoLabel: 'Storage Gain',
     metricTwoValue: '+38% Capacity',
     outcome:
-      'Engineered salt-air-resistant UPVC sliding wardrobes and a concealed-wire fluted living room TV console.',
+      'Engineered moisture-proof UPVC sliding wardrobes and a concealed-wire fluted living room TV console.',
     image: '/src/assets/images/service_tv_unit_living_1796042759156.jpg',
-    imageAlt: 'Completed fluted UPVC TV unit in Adyar residence',
+    imageAlt: 'Completed fluted UPVC TV unit in Medavakkam residence',
   },
   {
     id: 'tambaram-kitchen',
     title: 'Tambaram U-Shape Kitchen & Pooja Mandap',
-    location: 'East Tambaram, Chennai',
+    location: 'Tambaram, Chennai',
     scope: 'Customized U-Shape Kitchen · Jaali Pooja Box · Utility Cupboards',
     metricOneLabel: 'Handover Speed',
     metricOneValue: '14 Days',
     metricTwoLabel: 'Warranty Coverage',
-    metricTwoValue: '15 Years',
+    metricTwoValue: 'Warranty Card',
     outcome:
       'Designed an ergonomic U-shape cooking triangle with corner tandem pull-outs and a flame-retardant carved UPVC pooja mandap.',
     image: '/src/assets/images/service_pooja_mandap_1796042759426.jpg',

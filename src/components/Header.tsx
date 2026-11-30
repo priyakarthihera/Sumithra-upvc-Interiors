@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BRAND_ASSETS } from '../data/studioData';
+import { ResilientImage } from './ResilientImage';
 
 interface HeaderProps {
   businessName: string;
@@ -11,8 +13,8 @@ export function Header({ businessName, onBookVisit }: HeaderProps) {
 
   const navItems = [
     { label: 'Services', href: '#services' },
+    { label: 'Gallery', href: '#gallery' },
     { label: 'Kitchens', href: '#kitchen-layouts' },
-    { label: 'Projects', href: '#projects' },
     { label: 'Studio Card', href: '#studio-card' },
   ];
 
@@ -23,15 +25,21 @@ export function Header({ businessName, onBookVisit }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#F7F7F5]/95 backdrop-blur-sm border-b border-[#E2E2DC]">
       <div className="max-w-[1280px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Clean Single-Line Brand Mark with Official Logo */}
         <a
           href="#top"
-          className="font-display text-2xl font-semibold tracking-tight text-[#141517] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3F35] rounded-sm"
+          className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-[#141517] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3F35] rounded-sm"
         >
-          {businessName}
+          <ResilientImage
+            src={BRAND_ASSETS.logo}
+            alt={BRAND_ASSETS.logoAlt}
+            fallbackTitle="S"
+            className="w-8 h-8 object-contain shrink-0"
+          />
+          <span>{businessName}</span>
         </a>
 
-        {/* Zone 2: 4 Single-line Navigation Links */}
+        {/* Zone 2: 4 Single-Line Navigation Links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#52555A]"

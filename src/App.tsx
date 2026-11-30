@@ -3,13 +3,14 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { KitchenErgonomics } from './components/KitchenErgonomics';
+import { ProjectGallery } from './components/ProjectGallery';
 import { ProjectsProof } from './components/ProjectsProof';
 import { QuoteEstimator } from './components/QuoteEstimator';
 import { ServicesShowcase } from './components/ServicesShowcase';
 import { StudioVisitingCard } from './components/StudioVisitingCard';
 import { DEFAULT_STUDIO_CARD, SERVICES, StudioCardInfo } from './data/studioData';
 
-const STORAGE_KEY = 'aram_upvc_studio_card_v1';
+const STORAGE_KEY = 'sumithra_upvc_studio_card_v2';
 
 export default function App() {
   const [studioCard, setStudioCard] = useState<StudioCardInfo>(() => {
@@ -72,6 +73,8 @@ export default function App() {
           onToggleQuoteService={handleToggleQuoteService}
           onProceedToEstimate={() => scrollToSection('quote-estimator')}
         />
+
+        <ProjectGallery />
 
         <KitchenErgonomics />
 

@@ -101,7 +101,7 @@ export function QuoteEstimator({
       return;
     }
 
-    const refCode = `ARAM-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const refCode = `SUM-${String(Math.floor(1000 + Math.random() * 9000))}`;
     setSubmittedRef(refCode);
   };
 
@@ -120,7 +120,8 @@ export function QuoteEstimator({
           </h2>
           <p className="text-[15px] text-[#52555A] leading-relaxed">
             Select the services you need, adjust approximate cabinet area, and schedule an on-site
-            measurement with {studioCard.businessName}.
+            measurement with {studioCard.businessName} across Tambaram, Medavakkam, Mambakkam,
+            Kelambakkam, Chennai, Tindivanam, and Pondicherry.
           </p>
         </div>
 
@@ -244,7 +245,7 @@ export function QuoteEstimator({
                 </p>
               </div>
               <p className="text-xs text-[#52555A] max-w-[26ch]">
-                Includes 24mm rigid UPVC frames, SS 304 hardware, and installation.
+                Includes rigid UPVC frames, SS 304 hardware, installation, and warranty card.
               </p>
             </div>
           </div>
@@ -261,9 +262,10 @@ export function QuoteEstimator({
                 </div>
                 <p className="text-sm text-[#52555A] leading-relaxed">
                   Thank you, <strong className="text-[#141517]">{customerName}</strong>. Our
-                  measurement engineer from <strong className="text-[#141517]">{studioCard.businessName}</strong>{' '}
-                  will call <span className="font-mono tabular-nums">{phone}</span> to confirm your
-                  visit in {locality}.
+                  team at <strong className="text-[#141517]">{studioCard.businessName}</strong>{' '}
+                  ({studioCard.proprietor}) will call{' '}
+                  <span className="font-mono tabular-nums">{phone}</span> to confirm your
+                  measurement visit in {locality}.
                 </p>
 
                 <div className="bg-white rounded-md border border-[#E2E2DC] p-4 space-y-2 text-xs">
@@ -308,13 +310,24 @@ export function QuoteEstimator({
                     Request Free Measurement
                   </h3>
                   <p className="text-xs text-[#52555A] mt-1">
-                    Or call directly at{' '}
+                    Call directly:{' '}
                     <a
                       href={`tel:${studioCard.contactNumber.replace(/\s+/g, '')}`}
                       className="font-mono font-medium text-[#1E3F35] hover:underline tabular-nums"
                     >
                       {studioCard.contactNumber}
                     </a>
+                    {studioCard.secondaryPhone && (
+                      <>
+                        {' / '}
+                        <a
+                          href={`tel:${studioCard.secondaryPhone.replace(/\s+/g, '')}`}
+                          className="font-mono font-medium text-[#1E3F35] hover:underline tabular-nums"
+                        >
+                          {studioCard.secondaryPhone}
+                        </a>
+                      </>
+                    )}
                   </p>
                 </div>
 
@@ -356,7 +369,7 @@ export function QuoteEstimator({
                     id="visit-phone"
                     type="tel"
                     required
-                    placeholder="e.g. 98400 42190"
+                    placeholder="e.g. 8098410908"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8D8D0] rounded-md text-[#141517] placeholder:text-[#8E9196] focus:outline-none focus:border-[#1E3F35] font-mono tabular-nums"
@@ -374,7 +387,7 @@ export function QuoteEstimator({
                     id="visit-locality"
                     type="text"
                     required
-                    placeholder="e.g. Velachery, Chennai"
+                    placeholder="e.g. Mambakkam / Tambaram / Medavakkam"
                     value={locality}
                     onChange={(e) => setLocality(e.target.value)}
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D8D8D0] rounded-md text-[#141517] placeholder:text-[#8E9196] focus:outline-none focus:border-[#1E3F35]"

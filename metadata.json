@@ -1,0 +1,8 @@
+{
+  "name": "Aram UPVC Interiors",
+  "description": "UPVC Interiors, Modular Kitchen Design, Wardrobes, Loft Coverings, TV Units, Shoe Racks, Pooja Boxes, and Customized Home Interior Solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
